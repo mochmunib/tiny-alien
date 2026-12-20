@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Alien — Save the Planet | Quantumbox</title>
+<meta name="description" content="Tiny Alien is a classic arcade game rebuilt for modern Android: jump over radioactive waste, collect diamonds, use telekinesis to send waste back to the UFO, and climb the leaderboards across Earth, Moon, and Mars.">
+<meta name="theme-color" content="#0b1b3a">
+<link rel="icon" href="icon-512.png">
+<style>
+  :root {
+    --bg:#08142b; --bg2:#12345e; --ink:#f4f8ff; --muted:#b9cee8;
+    --green:#57d14b; --green2:#2fae35; --gold:#ffd34d; --blue:#5cc8ff;
+    --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); line-height:1.65;
+    background:radial-gradient(1200px 600px at 80% -10%, #2a5d9e 0%, transparent 60%), linear-gradient(180deg, var(--bg2), var(--bg) 520px); }
+  header.site { display:flex; align-items:center; gap:.8rem; padding:1rem 1.25rem; max-width:1100px; margin:0 auto; }
+  header.site img { width:46px; height:46px; border-radius:12px; box-shadow:0 4px 14px rgba(0,0,0,.35); }
+  header.site .brand { font-weight:800; letter-spacing:.02em; font-size:1.05rem; }
+  header.site .brand span { color:var(--green); }
+  nav.site { margin-left:auto; display:flex; gap:1.1rem; flex-wrap:wrap; }
+  nav.site a { color:var(--muted); text-decoration:none; font-size:.95rem; }
+  nav.site a:hover { color:var(--blue); }
+  main { max-width:1100px; margin:0 auto; padding:0 1.25rem 3rem; }
+  .hero { text-align:center; padding:.5rem 0 1.5rem; }
+  .hero img.feature { width:100%; max-width:1000px; height:auto; border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,.55); border:1px solid var(--line); }
+  h1 { font-size:2.6rem; line-height:1.15; margin:1.4rem 0 .4rem; letter-spacing:-.01em; }
+  h1 span { color:var(--green); }
+  .tagline { color:var(--muted); font-size:1.15rem; max-width:760px; margin:0 auto 1.4rem; }
+  .cta { display:inline-block; background:linear-gradient(180deg,var(--green),var(--green2)); color:#06210a; text-decoration:none; font-weight:800; padding:.85rem 1.6rem; border-radius:999px; margin:.25rem; box-shadow:0 8px 22px rgba(47,174,53,.35); }
+  .cta.secondary { background:transparent; color:var(--blue); border:2px solid var(--blue); box-shadow:none; }
+  .cta:hover { filter:brightness(1.08); transform:translateY(-1px); }
+  .pill { display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); border:1px solid rgba(255,211,77,.45); background:rgba(255,211,77,.08); padding:.25rem .7rem; border-radius:999px; margin-bottom:.4rem; }
+  h2 { font-size:1.65rem; margin:2.6rem 0 1rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.05rem 1.2rem; backdrop-filter:blur(4px); }
+  .card h3 { margin:.1rem 0 .45rem; font-size:1.06rem; }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; }
+  .card .ico { font-size:1.5rem; line-height:1; margin-bottom:.35rem; }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+  .shots figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .shots img { width:100%; height:auto; display:block; }
+  .shots figcaption { padding:.6rem .85rem; color:var(--muted); font-size:.9rem; }
+  ol.steps { counter-reset:step; list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+  ol.steps li { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1rem 1.1rem 1rem 3.2rem; position:relative; color:var(--muted); }
+  ol.steps li strong { color:var(--ink); display:block; margin-bottom:.2rem; }
+  ol.steps li::before { counter-increment:step; content:counter(step); position:absolute; left:1rem; top:1rem; width:1.7rem; height:1.7rem; border-radius:50%; background:var(--green); color:#06210a; font-weight:800; display:grid; place-items:center; }
+  .note { background:rgba(92,200,255,.08); border:1px solid rgba(92,200,255,.3); border-radius:16px; padding:1rem 1.2rem; color:var(--muted); font-size:.95rem; }
+  footer.site { border-top:1px solid var(--line); margin-top:2.5rem; padding:1.5rem 1.25rem 2.2rem; text-align:center; color:var(--muted); font-size:.92rem; }
+  footer.site a { color:var(--blue); }
+  @media (max-width:640px) { h1 { font-size:2rem; } header.site { flex-wrap:wrap; } nav.site { margin-left:0; width:100%; } }
+</style>
+</head>
+<body>
+<header class="site">
+  <img src="icon-512.png" alt="Tiny Alien app icon">
+  <div class="brand">Tiny <span>Alien</span></div>
+  <nav class="site">
+    <a href="#features">Features</a>
+    <a href="#screenshots">Screenshots</a>
+    <a href="#how-to-play">How to Play</a>
+    <a href="https://mochmunib.github.io/tiny-alien-privacy/">Privacy Policy</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="pill">Classic arcade · Modern Android</span>
+    <img class="feature" src="feature-graphic-1024x500.png" alt="Tiny Alien — Save the Planet key art">
+    <h1>Tiny Alien — <span>Save the Planet</span></h1>
+    <p class="tagline">The 2015 Android arcade favorite is back, rebuilt for 64-bit Android. Jump over radioactive waste, collect diamonds, and use telekinesis to hurl the waste back into the UFO.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.quantumbox.tinyalien">Get it on Google Play</a>
+    <a class="cta secondary" href="#how-to-play">How to Play</a>
+  </section>
+
+  <section id="features">
+    <h2>What's inside</h2>
+    <div class="grid">
+      <div class="card"><div class="ico">🦘</div><h3>Double Jump</h3><p>Tap jump again in mid-air to gain extra height and clear a pile of waste at the last second.</p></div>
+      <div class="card"><div class="ico">☢️</div><h3>Telekinesis</h3><p>Spend telekinetic power to send the nearest radioactive waste ahead of you back into the UFO for bonus points.</p></div>
+      <div class="card"><div class="ico">🌍</div><h3>Three Worlds</h3><p>Unlock Moon and Mars with diamonds; each world brings its own background and its own feel.</p></div>
+      <div class="card"><div class="ico">💎</div><h3>Diamonds &amp; Upgrades</h3><p>Collect diamonds to upgrade the UFO and improve your telekinetic recovery speed.</p></div>
+      <div class="card"><div class="ico">🏆</div><h3>Leaderboards</h3><p>Sign in with Google Play Games to submit your best score and distance and compare with players worldwide.</p></div>
+      <div class="card"><div class="ico">📴</div><h3>Play Offline</h3><p>The core game works without an internet connection. No account is required to play.</p></div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <figure><img src="screenshot-1.jpg" alt="Tiny Alien title screen" loading="lazy"><figcaption>Title screen — Play, Submit (Play Games) and Leaderboard.</figcaption></figure>
+      <figure><img src="screenshot-2.jpg" alt="Gameplay on Earth" loading="lazy"><figcaption>Earth — jump, dodge, and watch the waste slide toward you.</figcaption></figure>
+      <figure><img src="screenshot-3.jpg" alt="Using telekinesis" loading="lazy"><figcaption>Telekinesis — aim the nearest waste back to the UFO.</figcaption></figure>
+      <figure><img src="screenshot-4.jpg" alt="Upgrade screen" loading="lazy"><figcaption>Upgrade screen — UFO level, telekinetic level, and Remove Ads.</figcaption></figure>
+      <figure><img src="screenshot-5.jpg" alt="Moon world" loading="lazy"><figcaption>Moon world — unlock it with 100 diamonds.</figcaption></figure>
+      <figure><img src="screenshot-6.jpg" alt="Mars world" loading="lazy"><figcaption>Mars world — the toughest of the three worlds.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="how-to-play">
+    <h2>How to play</h2>
+    <ol class="steps">
+      <li><strong>Jump the waste</strong>Radioactive waste appears from portals and slides toward you with the ground. Tap the jump button to hop over it — or tap again in the air for a double jump.</li>
+      <li><strong>Collect diamonds</strong>Grab diamonds in the air and on the ground to unlock worlds and buy upgrades.</li>
+      <li><strong>Use telekinesis</strong>Press the telekinesis button to send the nearest waste ahead of you back to the UFO. Each shot costs 20 power; the bar refills over time, faster at higher levels. Waste you have already passed is ignored.</li>
+      <li><strong>Climb the leaderboards</strong>Tap Submit on the title screen to sign in with Google Play Games. Your score and distance are submitted when a run ends.</li>
+    </ol>
+    <p class="note" style="margin-top:1rem">Every 45 seconds a heart appears to restore one life (up to three). The longer you survive, the more frequently waste appears — from every 3 seconds down to every 1 second.</p>
+  </section>
+
+  <section id="support">
+    <h2>Support</h2>
+    <p class="tagline" style="margin:0;text-align:left">Questions, bug reports, or feedback? Email <a href="mailto:munib.bali@gmail.com" style="color:var(--blue)">munib.bali@gmail.com</a>.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <p>Tiny Alien — Save the Planet by Quantumbox (Moch. Munib), Jembrana, Bali, Indonesia.</p>
+  <p><a href="https://mochmunib.github.io/tiny-alien-privacy/">Privacy Policy</a> · <a href="mailto:munib.bali@gmail.com">munib.bali@gmail.com</a></p>
+</footer>
+</body>
+</html>
